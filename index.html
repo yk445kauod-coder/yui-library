@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YUI Library - مكتبة واجهات المستخدم العصرية</title>
+    <link rel="stylesheet" href="./dist/yui.css">
+    <script src="./dist/yui.js"></script>
+    <style>
+        body { font-family: system-ui, -apple-system, sans-serif; }
+        .demo-section { margin-bottom: 3rem; }
+        code { background: #f1f5f9; padding: 0.2rem 0.4rem; border-radius: 4px; font-family: monospace; }
+        pre { background: #1e293b; color: #f8fafc; padding: 1rem; border-radius: 8px; overflow-x: auto; }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <nav class="bg-white border-b sticky top-0 z-50">
+        <div class="yui-container py-4 flex justify-between items-center">
+            <h1 class="text-2xl font-bold text-yui-primary">YUI Library</h1>
+            <div class="flex gap-4">
+                <button onclick="YUI.setTheme('light')" class="yui-btn yui-btn-outline">فاتح</button>
+                <button onclick="YUI.setTheme('dark')" class="yui-btn yui-btn-dark bg-gray-800 text-white">داكن</button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="yui-container py-10">
+        <header class="text-center mb-16">
+            <h2 class="text-4xl font-extrabold mb-4">مكتبة برمجية حقيقية لتصميم عناصر الويب</h2>
+            <p class="text-xl text-gray-600">جاهزة للاستخدام مع React و Vanilla JS</p>
+        </header>
+
+        <section class="demo-section">
+            <h3 class="text-2xl font-bold mb-6">1. الأزرار (Buttons)</h3>
+            <div class="yui-card">
+                <div class="yui-card-body flex flex-wrap gap-4">
+                    <button class="yui-btn yui-btn-primary">زر أساسي</button>
+                    <button class="yui-btn yui-btn-secondary">زر ثانوي</button>
+                    <button class="yui-btn yui-btn-outline">زر إطار</button>
+                </div>
+                <div class="yui-card-footer">
+                    <pre><code>&lt;button class="yui-btn yui-btn-primary"&gt;زر أساسي&lt;/button&gt;</code></pre>
+                </div>
+            </div>
+        </section>
+
+        <section class="demo-section">
+            <h3 class="text-2xl font-bold mb-6">2. البطاقات (Cards)</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="yui-card">
+                    <div class="yui-card-header">عنوان البطاقة</div>
+                    <div class="yui-card-body">
+                        هذا مثال على محتوى البطاقة في مكتبة YUI. يمكنك وضع أي عناصر هنا.
+                    </div>
+                    <div class="yui-card-footer">
+                        <button class="yui-btn yui-btn-primary w-full">إجراء</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="demo-section">
+            <h3 class="text-2xl font-bold mb-6">3. كيفية الاستخدام</h3>
+            <div class="yui-card">
+                <div class="yui-card-body">
+                    <h4 class="font-bold mb-2">عبر CDN:</h4>
+                    <pre><code>&lt;link rel="stylesheet" href="https://cdn.yui.com/yui.css"&gt;
+&lt;script src="https://cdn.yui.com/yui.js"&gt;&lt;/script&gt;</code></pre>
+                    
+                    <h4 class="font-bold mt-6 mb-2">عبر NPM:</h4>
+                    <pre><code>npm install yui-library</code></pre>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-white border-t py-10 mt-20">
+        <div class="yui-container text-center text-gray-500">
+            تم التطوير بواسطة يوسف خميس لـ YUI Library &copy; 2026
+        </div>
+    </footer>
+</body>
+</html>
