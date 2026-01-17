@@ -1,0 +1,28 @@
+{
+  "name": "yui-library",
+  "version": "1.0.0",
+  "description": "A comprehensive UI library for React and Vanilla JS",
+  "main": "./dist/yui.js",
+  "module": "./dist/yui-react.js",
+  "types": "./packages/react/src/index.ts",
+  "files": [
+    "dist",
+    "packages"
+  ],
+  "scripts": {
+    "build:core": "cd packages/core && pnpm build",
+    "build:react": "cd packages/react && pnpm build",
+    "build": "pnpm build:core && pnpm build:react && cp packages/react/dist/yui-react.umd.js dist/yui-react.js && cp packages/vanilla/yui.js dist/yui.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [
+    "ui",
+    "components",
+    "react",
+    "vanilla",
+    "css",
+    "framework"
+  ],
+  "author": "Yousef Khamis",
+  "license": "MIT"
+}
