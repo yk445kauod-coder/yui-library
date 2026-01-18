@@ -3,115 +3,107 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>YUI Library - الإصدار المطور</title>
+    <title>YUI Library - Production Ready</title>
+    <!-- استخدام روابط CDN الحقيقية للمعاينة -->
     <link rel="stylesheet" href="./dist/yui.css">
     <script src="./dist/yui.js"></script>
     <style>
-        body { font-family: system-ui, -apple-system, sans-serif; transition: background 0.3s, color 0.3s; }
-        .demo-section { margin-bottom: 4rem; }
-        pre { background: #1e293b; color: #f8fafc; padding: 1.5rem; border-radius: 12px; overflow-x: auto; font-size: 0.9rem; }
-        .variant-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 1.5rem; }
-        .uiverse-demo-box { border: 2px dashed #cbd5e1; padding: 2rem; border-radius: 16px; text-align: center; }
-        
-        /* مثال لعنصر Uiverse محاكى */
-        .uiverse-btn {
-            --bg: #000; --color: #fff;
-            background: var(--bg); color: var(--color);
-            padding: 10px 20px; border: none; border-radius: 5px; cursor: pointer;
-        }
+        .demo-card { transition: transform 0.2s; }
+        .demo-card:hover { transform: translateY(-5px); }
+        code { direction: ltr; display: inline-block; }
     </style>
 </head>
-<body class="bg-gray-50 text-gray-900">
-    <nav class="bg-white/80 backdrop-blur-md border-b sticky top-0 z-50">
+<body class="bg-[var(--yui-bg)] text-[var(--yui-text)]">
+    <nav class="border-b border-[var(--yui-border)] bg-[var(--yui-card-bg)]/80 backdrop-blur-md sticky top-0 z-50">
         <div class="yui-container py-4 flex justify-between items-center">
-            <h1 class="text-2xl font-bold text-yui-primary">YUI Library <span class="text-sm font-normal bg-blue-100 text-blue-600 px-2 py-1 rounded">v2.0</span></h1>
-            <div class="flex gap-3">
-                <button onclick="YUI.setTheme('light')" class="yui-btn yui-btn-outline">فاتح</button>
-                <button onclick="YUI.setTheme('dark')" class="yui-btn yui-btn-dark bg-gray-800 text-white">داكن</button>
+            <div class="flex items-center gap-2">
+                <div class="w-8 h-8 bg-blue-600 rounded-lg flex items-center justify-center text-white font-bold">Y</div>
+                <h1 class="text-2xl font-bold">YUI Library</h1>
+            </div>
+            <div class="flex gap-2">
+                <button onclick="YUI.setTheme('light')" class="yui-btn yui-btn-outline px-3 py-1 text-sm">Light</button>
+                <button onclick="YUI.setTheme('dark')" class="yui-btn yui-btn-primary px-3 py-1 text-sm">Dark</button>
             </div>
         </div>
     </nav>
 
-    <main class="yui-container py-12">
+    <main class="yui-container py-16">
         <header class="text-center mb-20">
-            <h2 class="text-5xl font-black mb-6 bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">صمم واجهاتك بلا حدود</h2>
-            <p class="text-xl text-gray-600 max-w-2xl mx-auto">مكتبة YUI الآن تدعم أكثر من 8 أوضاع لكل عنصر، مع محرك ذكي لدمج وتخصيص عناصر Uiverse مباشرة في موقعك.</p>
+            <h2 class="text-6xl font-black mb-6 tracking-tight">مكتبة واجهات <span class="text-blue-600">احترافية</span></h2>
+            <p class="text-xl opacity-70 max-w-2xl mx-auto">إصدار مستقر، تصميم متسق، ودعم كامل للوضع الداكن. صمم موقعك في دقائق.</p>
         </header>
 
-        <!-- الأزرار المتعددة -->
-        <section class="demo-section">
-            <h3 class="text-3xl font-bold mb-8 border-r-4 border-yui-primary pr-4">1. أوضاع الأزرار (8+ Variants)</h3>
-            <div class="yui-card yui-card-interactive p-8">
-                <div class="variant-grid mb-8">
+        <!-- الأزرار -->
+        <section class="mb-20">
+            <h3 class="text-3xl font-bold mb-8">الأزرار (8+ الأوضاع)</h3>
+            <div class="yui-card p-8">
+                <div class="flex flex-wrap gap-4 mb-8">
                     <button class="yui-btn yui-btn-primary">Primary</button>
                     <button class="yui-btn yui-btn-secondary">Secondary</button>
                     <button class="yui-btn yui-btn-outline">Outline</button>
                     <button class="yui-btn yui-btn-ghost">Ghost</button>
                     <button class="yui-btn yui-btn-danger">Danger</button>
-                    <button class="yui-btn yui-btn-glass bg-blue-500">Glass</button>
                     <button class="yui-btn yui-btn-gradient">Gradient</button>
-                    <button class="yui-btn yui-btn-neo">Neumorphic</button>
+                    <button class="yui-btn yui-btn-glass bg-blue-500">Glass</button>
+                    <button class="yui-btn yui-btn-neo">Neo</button>
                 </div>
-                <pre><code>&lt;button class="yui-btn yui-btn-gradient"&gt;زر متدرج&lt;/button&gt;
-&lt;button class="yui-btn yui-btn-neo"&gt;زر نيومورفيك&lt;/button&gt;</code></pre>
+                <div class="bg-gray-900 text-blue-400 p-4 rounded-lg overflow-x-auto">
+                    <code>&lt;button class="yui-btn yui-btn-gradient"&gt;Gradient Button&lt;/button&gt;</code>
+                </div>
             </div>
         </section>
 
-        <!-- البطاقات المتعددة -->
-        <section class="demo-section">
-            <h3 class="text-3xl font-bold mb-8 border-r-4 border-yui-primary pr-4">2. أوضاع البطاقات (Custom Designs)</h3>
+        <!-- البطاقات -->
+        <section class="mb-20">
+            <h3 class="text-3xl font-bold mb-8">البطاقات (Design Variants)</h3>
             <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-                <div class="yui-card yui-card-flat">
-                    <div class="yui-card-header">Flat Design</div>
-                    <div class="yui-card-body text-sm">تصميم مسطح وبسيط للمواقع الرسمية.</div>
+                <div class="yui-card yui-card-interactive">
+                    <div class="yui-card-header">Interactive</div>
+                    <div class="yui-card-body">بطاقة تتفاعل مع مؤشر الماوس وتدعم الظلال العميقة.</div>
+                </div>
+                <div class="yui-card yui-card-glass bg-blue-600 text-white">
+                    <div class="yui-card-header border-white/10">Glassmorphism</div>
+                    <div class="yui-card-body">تأثير زجاجي شفاف يعمل بشكل رائع مع الخلفيات الملونة.</div>
                 </div>
                 <div class="yui-card yui-card-neo">
                     <div class="yui-card-header border-none">Neumorphism</div>
-                    <div class="yui-card-body text-sm">تصميم عصري يعتمد على الظلال البارزة.</div>
-                </div>
-                <div class="yui-card yui-card-glass bg-gradient-to-br from-blue-400 to-purple-500 text-white">
-                    <div class="yui-card-header border-white/20">Glassmorphism</div>
-                    <div class="yui-card-body text-sm">تأثير الزجاج الشفاف مع ضبابية الخلفية.</div>
+                    <div class="yui-card-body">تصميم يعتمد على تداخل الظلال لخلق شعور بالبروز.</div>
                 </div>
             </div>
         </section>
 
-        <!-- دمج Uiverse -->
-        <section class="demo-section">
-            <h3 class="text-3xl font-bold mb-8 border-r-4 border-yui-primary pr-4">3. محرك دمج Uiverse 🌌</h3>
-            <div class="yui-card p-8">
-                <p class="mb-6 text-gray-700">يمكنك جلب أي عنصر من Uiverse وتخصيصه فوراً عبر YUI:</p>
-                <div class="uiverse-demo-box mb-6">
-                    <button id="uiverse-target" class="uiverse-btn">عنصر Uiverse الأصلي</button>
+        <!-- Uiverse -->
+        <section class="mb-20">
+            <h3 class="text-3xl font-bold mb-8">تخصيص Uiverse</h3>
+            <div class="yui-card p-8 text-center">
+                <div class="mb-8 p-10 border-2 border-dashed border-[var(--yui-border)] rounded-2xl inline-block">
+                    <button id="target-uiverse" style="padding: 15px 30px; background: #000; color: #fff; border: none; border-radius: 8px; cursor: pointer;">
+                        عنصر Uiverse الخام
+                    </button>
                 </div>
-                <div class="flex gap-4 justify-center mb-8">
-                    <button onclick="customizeUiverse()" class="yui-btn yui-btn-primary">تخصيص العنصر عبر YUI</button>
+                <div class="flex justify-center gap-4">
+                    <button onclick="applyYUI()" class="yui-btn yui-btn-secondary">تطبيق سحر YUI</button>
                 </div>
-                <pre><code>// تخصيص أي عنصر خارجي بسهولة
-YUI.injectUiverse('element-id', {
-  text: 'نص مخصص جديد',
-  colors: { bg: '#ff4757', color: '#ffffff' },
-  style: { transform: 'scale(1.2)', fontWeight: 'bold' }
-});</code></pre>
             </div>
         </section>
     </main>
 
     <script>
-        function customizeUiverse() {
-            YUI.injectUiverse('uiverse-target', {
-                text: 'تم التخصيص بواسطة YUI!',
-                colors: { bg: '#6c5ce7', color: '#fff' },
-                style: { borderRadius: '50px', boxShadow: '0 10px 20px rgba(108, 92, 231, 0.3)' }
+        function applyYUI() {
+            YUI.injectUiverse('target-uiverse', {
+                text: 'تم التخصيص بنجاح!',
+                colors: { bg: '#3b82f6' },
+                style: { 
+                    transform: 'scale(1.1) rotate(2deg)',
+                    boxShadow: '0 20px 25px -5px rgb(59 130 246 / 0.5)',
+                    fontWeight: 'bold'
+                }
             });
         }
     </script>
 
-    <footer class="bg-white border-t py-12 mt-20">
-        <div class="yui-container text-center">
-            <p class="text-gray-500 mb-2">مكتبة YUI - الإصدار المطور</p>
-            <p class="font-bold text-gray-800">تم التطوير بواسطة يوسف خميس &copy; 2026</p>
-        </div>
+    <footer class="border-t border-[var(--yui-border)] py-12 mt-20 opacity-60 text-center">
+        <p>YUI Library &copy; 2026 - تم التطوير بواسطة يوسف خميس</p>
     </footer>
 </body>
 </html>

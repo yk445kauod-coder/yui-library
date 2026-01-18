@@ -1,70 +1,81 @@
 # YUI Library 🚀
 
-مكتبة برمجية شاملة وعصرية لتصميم واجهات المستخدم (UI Components) تدعم React و Vanilla JS.
+مكتبة واجهات مستخدم (UI) عصرية وشاملة تدعم **Vanilla JS** و **React**. تم تصميمها لتكون خفيفة، قابلة للتخصيص، وجاهزة للإنتاج.
 
-## المميزات ✨
-- **دعم مزدوج:** تعمل مع React و Vanilla JS بسلاسة.
-- **خفيفة وسريعة:** مبنية باستخدام Tailwind CSS ومحسنة للأداء.
-- **ثيمات جاهزة:** دعم كامل للوضع الداكن (Dark Mode) والوضع الفاتح (Light Mode).
-- **سهولة الاستخدام:** يمكن تثبيتها عبر NPM أو استخدامها مباشرة عبر CDN.
+**المطور:** يوسف خميس
 
-## التثبيت 📦
+---
 
-### عبر NPM
-```bash
-npm install yui-library
-```
+## 📦 التوزيع والاستخدام
 
-### عبر CDN
-أضف الروابط التالية في ملف HTML الخاص بك:
+### 1. Vanilla JS (عبر CDN)
+استخدم YUI مباشرة في ملفات HTML الخاصة بك.
+> **ملاحظة:** نسخة الـ CDN تدعم فقط عناصر CSS و JavaScript الأساسية.
+
 ```html
-<link rel="stylesheet" href="https://cdn.yui.com/yui.css">
-<script src="https://cdn.yui.com/yui.js"></script>
-```
+<!-- الأنماط (CSS) -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/yk445kauod-coder/yui-library@main/dist/yui.css">
 
-## الاستخدام 🛠️
-
-### في React
-```jsx
-import { Button, Card, Container } from 'yui-library';
-
-function App() {
-  return (
-    <Container>
-      <Card>
-        <Card.Header>مرحباً بك</Card.Header>
-        <Card.Body>محتوى البطاقة هنا</Card.Body>
-        <Button variant="primary">اضغط هنا</Button>
-      </Card>
-    </Container>
-  );
-}
-```
-
-### في Vanilla JS
-```html
-<div class="yui-container">
-  <div class="yui-card">
-    <div class="yui-card-header">عنوان</div>
-    <div class="yui-card-body">محتوى</div>
-    <button class="yui-btn yui-btn-primary">زر</button>
-  </div>
-</div>
+<!-- المحرك (JS) -->
+<script src="https://cdn.jsdelivr.net/gh/yk445kauod-coder/yui-library@main/dist/yui.js"></script>
 
 <script>
-  // تغيير الثيم برمجياً
+  // التحكم في الثيم
   YUI.setTheme('dark');
 </script>
 ```
 
-## المكونات المتاحة 🧩
-- **Buttons:** `yui-btn-primary`, `yui-btn-secondary`, `yui-btn-outline`.
-- **Cards:** `yui-card`, `yui-card-header`, `yui-card-body`, `yui-card-footer`.
-- **Containers:** `yui-container`.
-- **Inputs:** `yui-input`.
+### 2. React (عبر npm)
+> **ملاحظة:** React غير مدعوم عبر CDN، يجب التثبيت عبر npm.
 
-## الترخيص 📄
-MIT
+```bash
+npm install yui-library
+```
+
+```jsx
+import { Button, Card } from 'yui-library';
+
+function App() {
+  return (
+    <Card variant="interactive">
+      <Card.Header>مرحباً</Card.Header>
+      <Button variant="gradient">ابدأ الآن</Button>
+    </Card>
+  );
+}
+```
 
 ---
-تم التطوير بواسطة **يوسف خميس** لـ YUI Library &copy; 2026
+
+## ✨ الميزات الأساسية
+
+- **نظام ثيمات حقيقي:** دعم كامل للوضع الداكن والفاتح عبر `YUI.setTheme()`.
+- **أوضاع متعددة (8+ Variants):** كل عنصر (زر أو بطاقة) يأتي بأكثر من 8 أشكال مختلفة (Gradient, Glass, Neo, etc.).
+- **دمج Uiverse:** محرك مدمج لتخصيص وحقن عناصر Uiverse في موقعك.
+- **Design Tokens:** مبنية باستخدام متغيرات CSS لسهولة التخصيص الشامل.
+
+---
+
+## 🧩 العناصر المتاحة (CSS Classes)
+
+### الأزرار (Buttons)
+- `.yui-btn-primary`
+- `.yui-btn-secondary`
+- `.yui-btn-outline`
+- `.yui-btn-ghost`
+- `.yui-btn-danger`
+- `.yui-btn-glass`
+- `.yui-btn-gradient`
+- `.yui-btn-neo`
+
+### البطاقات (Cards)
+- `.yui-card-flat`
+- `.yui-card-glass`
+- `.yui-card-neo`
+- `.yui-card-gradient`
+- `.yui-card-interactive`
+
+---
+
+## 📄 الترخيص
+MIT &copy; 2026 يوسف خميس
