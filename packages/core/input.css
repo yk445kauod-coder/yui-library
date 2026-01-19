@@ -3,97 +3,114 @@
 @tailwind utilities;
 
 :root {
-  --yui-primary: #3b82f6;
-  --yui-secondary: #10b981;
-  --yui-bg: #ffffff;
-  --yui-text: #1f2937;
+  --yui-primary: #6366f1;
+  --yui-primary-hover: #4f46e5;
+  --yui-secondary: #ec4899;
+  --yui-bg: #f8fafc;
+  --yui-text: #0f172a;
   --yui-card-bg: #ffffff;
-  --yui-border: #e5e7eb;
-  --yui-radius: 0.75rem;
-  --yui-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+  --yui-border: #e2e8f0;
+  --yui-radius: 1rem;
+  --yui-shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --yui-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+  --yui-shadow-lg: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
 }
 
 [data-theme='dark'] {
-  --yui-bg: #111827;
-  --yui-text: #f9fafb;
-  --yui-card-bg: #1f2937;
-  --yui-border: #374151;
+  --yui-bg: #020617;
+  --yui-text: #f1f5f9;
+  --yui-card-bg: #0f172a;
+  --yui-border: #1e293b;
   --yui-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.5);
 }
 
 @layer base {
   body {
-    @apply bg-[var(--yui-bg)] text-[var(--yui-text)] transition-colors duration-300;
+    @apply bg-[var(--yui-bg)] text-[var(--yui-text)] transition-all duration-500 ease-in-out antialiased;
   }
 }
 
 @layer components {
-  /* Buttons */
+  /* --- Buttons (Premium Variants) --- */
   .yui-btn {
-    @apply px-5 py-2.5 rounded-[var(--yui-radius)] font-semibold transition-all duration-200 inline-flex items-center justify-center active:scale-95 disabled:opacity-50;
+    @apply px-6 py-3 rounded-[var(--yui-radius)] font-bold transition-all duration-300 inline-flex items-center justify-center active:scale-95 disabled:opacity-50 cursor-pointer no-underline border-none outline-none;
   }
+  
   .yui-btn-primary {
-    @apply bg-[var(--yui-primary)] text-white hover:brightness-110 shadow-sm;
+    @apply bg-[var(--yui-primary)] text-white shadow-[0_4px_14px_0_rgba(99,102,241,0.39)] hover:bg-[var(--yui-primary-hover)] hover:shadow-[0_6px_20px_rgba(93,93,93,0.23)];
   }
+  
   .yui-btn-secondary {
-    @apply bg-[var(--yui-secondary)] text-white hover:brightness-110 shadow-sm;
+    @apply bg-[var(--yui-secondary)] text-white shadow-[0_4px_14px_0_rgba(236,72,153,0.39)] hover:brightness-110;
   }
+  
   .yui-btn-outline {
-    @apply border-2 border-[var(--yui-primary)] text-[var(--yui-primary)] hover:bg-[var(--yui-primary)] hover:text-white;
+    @apply border-2 border-[var(--yui-primary)] bg-transparent text-[var(--yui-primary)] hover:bg-[var(--yui-primary)] hover:text-white;
   }
+  
   .yui-btn-ghost {
-    @apply bg-transparent text-[var(--yui-primary)] hover:bg-blue-50 dark:hover:bg-blue-900/20;
+    @apply bg-transparent text-[var(--yui-text)] hover:bg-gray-100 dark:hover:bg-gray-800;
   }
+  
   .yui-btn-danger {
-    @apply bg-red-500 text-white hover:bg-red-600;
+    @apply bg-rose-500 text-white shadow-[0_4px_14px_0_rgba(244,63,94,0.39)] hover:bg-rose-600;
   }
+  
   .yui-btn-glass {
-    @apply bg-white/20 backdrop-blur-md border border-white/30 text-white hover:bg-white/30;
+    @apply bg-white/10 backdrop-blur-xl border border-white/20 text-[var(--yui-text)] hover:bg-white/20 shadow-lg;
   }
+  
   .yui-btn-gradient {
-    @apply bg-gradient-to-r from-blue-500 to-purple-600 text-white shadow-md hover:shadow-lg;
+    @apply bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 text-white shadow-xl hover:scale-105 hover:shadow-indigo-500/25;
   }
+  
   .yui-btn-neo {
-    @apply bg-gray-100 shadow-[5px_5px_10px_#bebebe,-5px_-5px_10px_#ffffff] text-gray-700 dark:bg-gray-800 dark:shadow-none;
+    @apply bg-[#e0e0e0] text-[#444] shadow-[9px_9px_16px_#bebebe,-9px_-9px_16px_#ffffff] dark:bg-[#1e293b] dark:text-white dark:shadow-none;
   }
 
-  /* Cards */
+  /* --- Cards (Premium Variants) --- */
   .yui-card {
-    @apply bg-[var(--yui-card-bg)] rounded-[var(--yui-radius)] shadow-[var(--yui-shadow)] border border-[var(--yui-border)] overflow-hidden transition-all duration-300;
+    @apply bg-[var(--yui-card-bg)] rounded-[var(--yui-radius)] shadow-[var(--yui-shadow)] border border-[var(--yui-border)] overflow-hidden transition-all duration-500;
   }
+  
   .yui-card-flat {
-    @apply shadow-none border-2 border-[var(--yui-border)];
+    @apply shadow-none border-2 border-[var(--yui-border)] bg-transparent;
   }
+  
   .yui-card-glass {
-    @apply bg-white/10 backdrop-blur-lg border border-white/20 shadow-xl;
+    @apply bg-white/5 backdrop-blur-2xl border border-white/10 shadow-[0_8px_32px_0_rgba(31,38,135,0.37)];
   }
+  
   .yui-card-neo {
-    @apply bg-gray-100 shadow-[20px_20px_60px_#bebebe,-20px_-20px_60px_#ffffff] border-none dark:bg-gray-800 dark:shadow-none;
+    @apply bg-[#e0e0e0] shadow-[20px_20px_60px_#bebebe,-20px_-20px_60px_#ffffff] border-none dark:bg-[#0f172a] dark:shadow-none;
   }
+  
   .yui-card-gradient {
-    @apply bg-gradient-to-br from-blue-50 to-purple-50 dark:from-blue-900/20 dark:to-purple-900/20 border-[var(--yui-border)];
+    @apply bg-gradient-to-br from-indigo-500/10 to-purple-500/10 border-indigo-500/20;
   }
+  
   .yui-card-interactive {
-    @apply hover:-translate-y-1 hover:shadow-xl cursor-pointer;
+    @apply hover:-translate-y-2 hover:shadow-[var(--yui-shadow-lg)] cursor-pointer;
   }
 
   .yui-card-header {
-    @apply p-5 border-b border-[var(--yui-border)] font-bold text-xl;
+    @apply p-6 border-b border-[var(--yui-border)] font-black text-2xl tracking-tight;
   }
+  
   .yui-card-body {
-    @apply p-5;
+    @apply p-6 leading-relaxed opacity-90;
   }
+  
   .yui-card-footer {
-    @apply p-5 border-t border-[var(--yui-border)] bg-gray-50/50 dark:bg-gray-900/50;
+    @apply p-6 border-t border-[var(--yui-border)] bg-gray-50/30 dark:bg-gray-900/30;
   }
 
-  /* Layout */
+  /* --- Layout & Forms --- */
   .yui-container {
-    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+    @apply max-w-7xl mx-auto px-6 lg:px-12;
   }
 
-  /* Forms */
   .yui-input {
-    @apply w-full px-4 py-2.5 bg-[var(--yui-card-bg)] border border-[var(--yui-border)] rounded-[var(--yui-radius)] text-[var(--yui-text)] focus:ring-2 focus:ring-[var(--yui-primary)] focus:border-transparent outline-none transition-all;
+    @apply w-full px-5 py-4 bg-[var(--yui-card-bg)] border-2 border-[var(--yui-border)] rounded-[var(--yui-radius)] text-[var(--yui-text)] focus:border-[var(--yui-primary)] outline-none transition-all duration-300 shadow-sm placeholder:opacity-50;
   }
 }
