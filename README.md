@@ -68,3 +68,7 @@ MIT
 
 ---
 تم التطوير بواسطة **يوسف خميس** لـ YUI Library &copy; 2026
+
+---
+
+Built by [Egytronic](https://egytronic.pages.dev/) — Youssef Khamis Ibrahim
