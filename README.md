@@ -1,74 +1,58 @@
-# YUI Library 🚀
+# YUI Library
 
-مكتبة برمجية شاملة وعصرية لتصميم واجهات المستخدم (UI Components) تدعم React و Vanilla JS.
+A small UI kit for React and vanilla JavaScript, styled with Tailwind CSS, with light and
+dark themes.
 
-## المميزات ✨
-- **دعم مزدوج:** تعمل مع React و Vanilla JS بسلاسة.
-- **خفيفة وسريعة:** مبنية باستخدام Tailwind CSS ومحسنة للأداء.
-- **ثيمات جاهزة:** دعم كامل للوضع الداكن (Dark Mode) والوضع الفاتح (Light Mode).
-- **سهولة الاستخدام:** يمكن تثبيتها عبر NPM أو استخدامها مباشرة عبر CDN.
+> **Status: early.** The library currently ships three React components (`Container`,
+> `Card`, `Button`) and a vanilla theme helper. It is **not** published to npm and there is
+> no CDN build — build it from source.
 
-## التثبيت 📦
+## Repository layout
 
-### عبر NPM
+| Path | Contents |
+|---|---|
+| `packages/react/src/components/` | `Container.tsx`, `Card.tsx`, `Button.tsx` |
+| `packages/core/` | Shared build config |
+| `packages/vanilla/yui.js` | `YUI.setTheme()` / `YUI.init()` theme helper |
+| `dist/` | Build output (git-ignored) |
+
+## Build from source
+
 ```bash
-npm install yui-library
+pnpm install
+pnpm build      # writes dist/yui.js and dist/yui-react.js
 ```
 
-### عبر CDN
-أضف الروابط التالية في ملف HTML الخاص بك:
-```html
-<link rel="stylesheet" href="https://cdn.yui.com/yui.css">
-<script src="https://cdn.yui.com/yui.js"></script>
-```
+## Usage
 
-## الاستخدام 🛠️
+React:
 
-### في React
 ```jsx
-import { Button, Card, Container } from 'yui-library';
+import { Button, Card, Container } from './packages/react/src';
 
-function App() {
-  return (
-    <Container>
-      <Card>
-        <Card.Header>مرحباً بك</Card.Header>
-        <Card.Body>محتوى البطاقة هنا</Card.Body>
-        <Button variant="primary">اضغط هنا</Button>
-      </Card>
-    </Container>
-  );
-}
+<Container>
+  <Card>
+    <Card.Header>Welcome</Card.Header>
+    <Card.Body>Content</Card.Body>
+    <Button variant="primary">Click</Button>
+  </Card>
+</Container>
 ```
 
-### في Vanilla JS
-```html
-<div class="yui-container">
-  <div class="yui-card">
-    <div class="yui-card-header">عنوان</div>
-    <div class="yui-card-body">محتوى</div>
-    <button class="yui-btn yui-btn-primary">زر</button>
-  </div>
-</div>
+Vanilla:
 
-<script>
-  // تغيير الثيم برمجياً
+```html
+<script type="module">
+  import YUI from './dist/yui.js';
+  YUI.init();          // restores the saved theme
   YUI.setTheme('dark');
 </script>
 ```
 
-## المكونات المتاحة 🧩
-- **Buttons:** `yui-btn-primary`, `yui-btn-secondary`, `yui-btn-outline`.
-- **Cards:** `yui-card`, `yui-card-header`, `yui-card-body`, `yui-card-footer`.
-- **Containers:** `yui-container`.
-- **Inputs:** `yui-input`.
+## Roadmap
 
-## الترخيص 📄
-MIT
+More components, a test suite, and a real publish pipeline. Until then, copy what you need.
 
----
-تم التطوير بواسطة **يوسف خميس** لـ YUI Library &copy; 2026
+## License
 
----
-
-Built by [Egytronic](https://egytronic.pages.dev/) — Youssef Khamis Ibrahim
+MIT.
