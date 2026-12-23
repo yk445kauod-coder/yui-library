@@ -56,3 +56,9 @@ More components, a test suite, and a real publish pipeline. Until then, copy wha
 ## License
 
 MIT.
+
+## Tests
+
+```bash
+npm test    # the vanilla theme helper, no dependencies needed
+```
