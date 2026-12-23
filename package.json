@@ -2,8 +2,8 @@
   "name": "yui-library",
   "version": "1.0.0",
   "description": "A comprehensive UI library for React and Vanilla JS",
-  "main": "./dist/yui.js",
-  "module": "./dist/yui-react.js",
+  "main": "./packages/vanilla/yui.js",
+  "module": "./packages/vanilla/yui.js",
   "types": "./packages/react/src/index.ts",
   "files": [
     "dist",
