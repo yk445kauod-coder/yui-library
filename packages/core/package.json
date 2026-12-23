@@ -1,19 +1,19 @@
 {
-  "name": "core",
+  "name": "@yui/core",
   "version": "1.0.0",
-  "description": "",
+  "description": "Tailwind source for the YUI component classes",
   "main": "index.js",
   "scripts": {
-    "build": "tailwindcss -i ./input.css -o ../../dist/yui.css --minify",
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "build": "tailwindcss -i ./input.css -o ../../dist/yui.css --minify"
   },
   "keywords": [],
   "author": "",
-  "license": "ISC",
+  "license": "MIT",
   "packageManager": "pnpm@10.28.0",
   "devDependencies": {
     "autoprefixer": "^10.4.23",
     "postcss": "^8.5.6",
-    "tailwindcss": "^4.1.18"
-  }
+    "tailwindcss": "^3.4.17"
+  },
+  "private": true
 }
