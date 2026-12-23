@@ -19,9 +19,12 @@ dark themes.
 ## Build from source
 
 ```bash
-pnpm install
-pnpm build      # writes dist/yui.js and dist/yui-react.js
+pnpm install    # Tailwind and Vite, from pnpm-workspace.yaml
+pnpm build      # writes dist/yui.css, dist/yui.js and dist/yui-react.js
 ```
+
+`pnpm build` runs both package builds and then `scripts/assemble-dist.mjs`, which fails
+loudly if an artefact is missing instead of leaving a half-built `dist/`.
 
 ## Usage
 
