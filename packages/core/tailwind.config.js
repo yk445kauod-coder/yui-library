@@ -2,7 +2,7 @@
 module.exports = {
   content: [
     "../vanilla/**/*.{html,js}",
-    "../react/**/*.{js,jsx,ts,tsx}",
+    "../react/src/**/*.{js,jsx,ts,tsx}",
   ],
   theme: {
     extend: {
