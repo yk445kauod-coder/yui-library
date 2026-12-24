@@ -1,5 +1,7 @@
 # YUI Library
 
+<p align="center"><img src="brand/banner.svg" alt="YUI Kit - a small React UI kit" width="100%"></p>
+
 A small UI kit for React and vanilla JavaScript, styled with Tailwind CSS, with light and
 dark themes.
 
