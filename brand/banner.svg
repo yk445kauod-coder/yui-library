@@ -11,8 +11,10 @@
     <path d="M320 0 V640 M640 0 V640 M960 0 V640"/>
   </g>
   <g transform="translate(88 128) scale(2.5)">
-    <text x="64" y="80" text-anchor="middle" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="52" font-weight="800" letter-spacing="-2" fill="#14b8a6">YU</text>
-    <rect x="34" y="92" width="60" height="5" rx="2.5" fill="#14b8a6" opacity="0.55"/>
+    <circle cx="34" cy="38" r="15" fill="none" stroke="#14b8a6" stroke-width="7"/>
+    <rect x="78" y="24" width="30" height="28" rx="7" fill="#5eead4"/>
+    <rect x="30" y="80" width="68" height="28" rx="14" fill="none" stroke="#14b8a6" stroke-width="7"/>
+    <path d="M49 38 H78 M64 53 V80" stroke="#14b8a6" stroke-width="5" opacity="0.5"/>
   </g>
   <text x="432" y="300" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="92" font-weight="700" letter-spacing="-2" fill="#f8fafc">YUI Kit</text>
   <text x="436" y="356" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="26" fill="#14b8a6">a small React UI kit</text>
