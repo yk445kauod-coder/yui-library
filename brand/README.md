@@ -23,7 +23,7 @@ it is the identity layer.
 
 ## Mark
 
-Three tiles and one filled: a kit with a small, honest surface.
+Lettermark `YU`. A typographic placeholder - this project has no bespoke construction yet, and the mark says so instead of borrowing another project's icon.
 
 ## Rules
 
