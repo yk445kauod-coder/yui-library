@@ -74,7 +74,10 @@ export async function buildAll() {
   const css = stylesheet(SPECS);
   await writeFile(OUT + '/yui.css', css);
   await writeFile(OUT + '/catalog.json', JSON.stringify({ components: SPECS.length, entries: entries.length, groups: GROUPS, items: entries }, null, 2));
-  await writeFile(OUT + '/gallery.html', gallery(entries, GROUPS));
+  const galleryHtml = gallery(entries, GROUPS);
+  await writeFile(OUT + '/gallery.html', galleryHtml);
+  // Pages serves the gallery as the site root.
+  await writeFile(OUT + '/index.html', galleryHtml);
 
   const reactEntry = OUT + '/.react-entry.js';
   const vanillaEntry = OUT + '/.vanilla-entry.js';

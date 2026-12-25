@@ -12,7 +12,8 @@ pnpm build        # dist/ with css, vanilla, react, catalog and gallery
 pnpm test         # 9 tests over all 1,872 variants
 ```
 
-Open `dist/gallery.html` in a browser to see every variant in light and dark.
+Open `dist/gallery.html` in a browser, or use the **live gallery**:
+<https://yk445kauod-coder.github.io/yui-library/> — every variant, light and dark.
 
 ## What "1,872 variants" means
 
