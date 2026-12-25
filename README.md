@@ -7,9 +7,9 @@ every variant is checked: the same component tree is compiled to HTML, to React
 and to CSS, and the test suite proves all three agree.
 
 ```bash
-npm install
-npm run build     # dist/ with css, vanilla, react, catalog and gallery
-npm test          # 9 tests over all 1,872 variants
+pnpm install
+pnpm build        # dist/ with css, vanilla, react, catalog and gallery
+pnpm test         # 9 tests over all 1,872 variants
 ```
 
 Open `dist/gallery.html` in a browser to see every variant in light and dark.
