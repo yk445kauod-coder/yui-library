@@ -3,11 +3,13 @@ import { renderSpec, componentClass } from './core.mjs';
 export function createComponent(spec, React) {
   const Component = (props = {}) => {
     const state = {};
+    const attrs = { ...props };
     for (const axis of Object.keys(spec.axes || {})) {
       if (props[axis] !== undefined) state[axis] = props[axis];
+      delete attrs[axis];
     }
-    const merged = { ...spec.defaults, ...state };
-    return renderSpec(spec, merged, 'react', React);
+    delete attrs.children;
+    return renderSpec(spec, { ...state, props: attrs, children: props.children }, 'react', React);
   };
   Component.displayName = spec.name;
   Component.className = (state = {}) => componentClass(spec, { ...spec.defaults, ...state });

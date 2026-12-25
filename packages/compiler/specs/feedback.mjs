@@ -48,6 +48,21 @@ const CALLOUT_CSS = `
 export const feedbackSpecs = [
   { name: 'Alert', group: 'Feedback', axes: { tone: TONE_KEYS, variant: ['soft', 'solid', 'bordered'], size: SIZES }, defaults: { tone: 'info', variant: 'soft', size: 'md' }, css: ALERT_CSS, render: (p) => h('div', { class: p.cls(), role: 'alert' }, h('span', { class: 'yui-alert__icon', 'aria-hidden': 'true' }, '!'), h('div', {}, h('p', { class: 'yui-alert__title' }, 'Payment pending'), h('p', { class: 'yui-alert__body' }, 'The card was authorised but the capture has not settled yet.'))) },
   { name: 'Banner', group: 'Feedback', axes: { tone: TONE_KEYS, variant: ['soft', 'solid'], layout: ['default', 'centered', 'compact'] }, defaults: { tone: 'brand', variant: 'soft', layout: 'default' }, css: BANNER_CSS, render: (p) => h('div', { class: p.cls(), role: 'region' }, h('span', { class: 'yui-banner__text' }, 'New: split bills between guests.'), h('div', { class: 'yui-banner__actions' }, h('button', { class: 'yui-button yui-button--soft yui-button--neutral yui-button--sm', type: 'button' }, 'Dismiss'), h('button', { class: 'yui-button yui-button--solid yui-button--brand yui-button--sm', type: 'button' }, 'Try it'))) },
-  { name: 'Toast', group: 'Feedback', axes: { tone: TONE_KEYS, variant: ['soft', 'solid'], size: SIZES }, defaults: { tone: 'success', variant: 'soft', size: 'md' }, css: TOAST_CSS, render: (p) => h('div', { class: p.cls(), role: 'status' }, h('span', { class: 'yui-alert__icon', 'aria-hidden': 'true' }, '\u2713'), h('div', {}, h('p', { class: 'yui-toast__title' }, 'Order #1042 sent'), h('p', { class: 'yui-toast__body' }, 'The kitchen has the ticket.'))) },
+  {
+    name: 'Toast',
+    group: 'Feedback',
+    content: true,
+    axes: { tone: TONE_KEYS, variant: ['soft', 'solid'], size: SIZES },
+    defaults: { tone: 'success', variant: 'soft', size: 'md' },
+    css: TOAST_CSS,
+    render: (p) =>
+      h(
+        'div',
+        { class: p.cls(), role: 'status', 'data-yui': 'toast' },
+        h('span', { class: 'yui-alert__icon', 'aria-hidden': 'true' }, '\u2713'),
+        h('div', {}, h('p', { class: 'yui-toast__title' }, 'Order #1042 sent'), h('p', { class: 'yui-toast__body' }, p.slot('The kitchen has the ticket.'))),
+        h('button', { class: 'yui-toast__close', type: 'button', 'aria-label': 'Dismiss', 'data-yui-dismiss': '' }, '\u00d7'),
+      ),
+  },
   { name: 'Callout', group: 'Feedback', axes: { tone: TONE_KEYS, variant: ['default', 'quote', 'plain'] }, defaults: { tone: 'warning', variant: 'default' }, css: CALLOUT_CSS, render: (p) => h('div', { class: p.cls() }, h('p', { class: 'yui-callout__title' }, 'Careful with the till'), h('p', { class: 'yui-callout__body' }, 'Shift close needs a cash count before the drawer is locked.')) },
 ];
