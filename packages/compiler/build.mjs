@@ -90,6 +90,14 @@ section h2 { font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase; 
 .grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); align-items: start; }
 .cell { margin: 0; padding: 16px; border: 1px solid var(--yui-border); border-radius: var(--yui-radius-md); background: var(--yui-surface); display: grid; gap: 12px; align-content: start; }
 .cell .demo { display: grid; place-items: center; min-height: 72px; }
+/* Dialogs are fixed-position by design; inside a gallery cell that would cover
+   the whole page, so scope them to the cell. */
+.cell .demo:has([data-yui='dialog']) { position: relative; min-height: 300px; place-items: start center; }
+.cell .yui-modal-backdrop, .cell .yui-drawer-backdrop { position: absolute; }
+.cell .yui-modal-layer, .cell .yui-drawer-layer { position: absolute; inset: 0; padding: 8px; }
+.cell .yui-drawer-layer { padding: 0; }
+.cell .yui-modal, .cell .yui-drawer { width: 100%; max-height: 100%; overflow: auto; }
+.cell .yui-drawer { height: 100%; }
 .cell figcaption { font-size: 11px; font-family: var(--yui-font-mono); color: var(--yui-ink-subtle); }
 .cell figcaption span { color: var(--yui-ink-muted); }
 .cell details { font-size: 11px; }
