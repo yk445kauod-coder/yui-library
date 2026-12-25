@@ -6,6 +6,13 @@
 every variant is checked: the same component tree is compiled to HTML, to React
 and to CSS, and the test suite proves all three agree.
 
+<p align="center">
+  <a href="https://yk445kauod-coder.github.io/yui-library/"><strong>▶ Live gallery</strong></a>
+  · 59 components · 1,872 variants · light and dark · no build needed
+</p>
+<p align="center"><img src="docs/preview.png" alt="The YUI gallery: a composed showcase, then every variant" width="100%"></p>
+
+
 ```bash
 pnpm install
 pnpm build        # dist/ with css, vanilla, react, catalog and gallery
@@ -120,6 +127,17 @@ works in right-to-left layouts.
 Version 2.0.0. The library is not published to npm yet; build it from source.
 There is no documentation site, no dark-mode screenshot gallery, and no automated
 visual regression test. The gallery is generated, not designed.
+
+## Gallery
+
+| Light | Dark |
+|---|---|
+| ![YUI gallery in light mode](docs/preview.png) | ![YUI gallery in dark mode](docs/preview-dark.png) |
+
+The page opens with a composition built from the specs themselves (navbar, hero,
+stats, cards, a form with an error state, a table), then lists every variant with
+its `id` and the axes it came from. Both screenshots are real captures of
+`dist/gallery.html`; regenerate them with `./scripts/screenshot.sh`.
 
 ## License
 
