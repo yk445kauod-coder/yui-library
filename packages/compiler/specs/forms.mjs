@@ -322,13 +322,14 @@ export const formSpecs = [
     name: 'SegmentedControl',
     base: 'segmented',
     group: 'Forms',
+    content: true,
     axes: { tone: TONE_KEYS, size: SIZES },
     defaults: { tone: 'brand', size: 'md' },
     css: SEGMENTED_CSS,
     render: (p) =>
       h(
         'div',
-        { class: p.cls(), role: 'group' },
+        { class: p.cls(), role: 'group', 'data-yui': 'segmented' },
         h('button', { class: 'yui-segmented__item', type: 'button', 'aria-pressed': 'true' }, 'Daily'),
         h('button', { class: 'yui-segmented__item', type: 'button', 'aria-pressed': 'false' }, 'Weekly'),
         h('button', { class: 'yui-segmented__item', type: 'button', 'aria-pressed': 'false' }, 'Monthly'),

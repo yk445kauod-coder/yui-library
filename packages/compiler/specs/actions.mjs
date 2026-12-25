@@ -86,10 +86,11 @@ export const actionSpecs = [
   {
     name: 'Button',
     group: 'Actions',
+    content: true,
     axes: { variant: ['solid', 'soft', 'outline', 'ghost', 'link'], tone: TONE_KEYS, size: SIZES },
     defaults: { variant: 'solid', tone: 'brand', size: 'md' },
     css: BUTTON_CSS,
-    render: (p) => h('button', { class: p.cls(), type: 'button' }, p.label || 'Save changes'),
+    render: (p) => h('button', { class: p.cls(), type: 'button', ...p.props }, p.slot(p.label || 'Save changes')),
   },
   {
     name: 'IconButton',

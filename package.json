@@ -1,7 +1,7 @@
 {
   "name": "yui-library",
-  "version": "2.0.0",
-  "description": "Spec-driven UI library: 59 components and 1,872 verified variants, compiled to React, vanilla JS and CSS",
+  "version": "3.0.0",
+  "description": "59 working UI components in plain HTML and CSS: tabs, menus, dialogs and toasts that actually behave, compiled from one spec",
   "type": "module",
   "license": "MIT",
   "exports": {
@@ -33,7 +33,8 @@
   "devDependencies": {
     "esbuild": "^0.25.0",
     "react": "^19.2.3",
-    "react-dom": "^19.2.3"
+    "react-dom": "^19.2.3",
+    "jsdom": "^31.3.0"
   },
   "packageManager": "pnpm@10.27.0"
 }

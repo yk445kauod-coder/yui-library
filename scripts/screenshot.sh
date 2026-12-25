@@ -2,7 +2,7 @@
 # Regenerate the README screenshots from the built gallery.
 set -euo pipefail
 
-pnpm build
+node packages/compiler/cli.mjs build
 mkdir -p docs
 
 shot() {
@@ -13,7 +13,7 @@ shot() {
       --window-size=1400,1800 --screenshot="$out" "$target" 2>/dev/null
 }
 
-shot "file://$PWD/dist/gallery.html" docs/preview.png
+shot "file://$PWD/dist/index.html" docs/preview.png
 
 sed 's/<html lang="en" data-theme="light">/<html lang="en" data-theme="dark">/' \
   dist/index.html > /tmp/yui-dark.html

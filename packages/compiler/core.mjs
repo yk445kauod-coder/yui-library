@@ -121,9 +121,20 @@ export function toReact(node, React) {
   return React.createElement(tag, reactProps(props), ...children.map((child) => toReact(child, React)));
 }
 
+// Axes pick a variant; `props` carries caller markup (id, aria-*, data-*),
+// `children` replaces the demo copy, and `slot()` falls back to it.
 export function renderSpec(spec, state = {}, target = 'html', React) {
-  const merged = { ...spec.defaults, ...state };
-  const tree = spec.render({ ...merged, cls: (extra) => classNames(componentClass(spec, merged), extra) });
+  const { props: extraProps = {}, children, ...axes } = state;
+  const merged = { ...spec.defaults, ...axes };
+  const baseId = extraProps.id || 'yui-' + kebab(spec.name);
+  const tree = spec.render({
+    ...merged,
+    props: extraProps,
+    children,
+    slot: (fallback) => (children === undefined || children === null ? fallback : children),
+    id: (suffix) => (suffix ? `${baseId}-${suffix}` : baseId),
+    cls: (extra) => classNames(componentClass(spec, merged), extra, extraProps.class),
+  });
   return target === 'react' ? toReact(tree, React) : toHtml(tree);
 }
 
