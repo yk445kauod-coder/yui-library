@@ -1,7 +1,7 @@
 import { mkdir, writeFile, rm } from 'node:fs/promises';
 import { build as esbuild } from 'esbuild';
 import { SPECS, GROUPS, buildCatalog, tokenCss, toneRules, RESET_CSS } from './index.mjs';
-import { specBase } from './core.mjs';
+import { specBase, renderSpec } from './core.mjs';
 
 const OUT = 'dist';
 
@@ -12,6 +12,52 @@ function stylesheet(specs) {
     if (spec.axes && spec.axes.tone) parts.push(toneRules('.' + specBase(spec)));
   }
   return parts.join('\n\n') + '\n';
+}
+
+// The gallery opens with a composition built from the same specs, so the first
+// screen shows the parts working together instead of a wall of isolated boxes.
+function showcase(specs) {
+  const pick = (name, state = {}) => {
+    const spec = specs.find((s) => s.name === name);
+    return renderSpec(spec, state, 'html');
+  };
+  return `
+<section class="showcase">
+  <div class="showcase__frame">
+    ${pick('Navbar', { variant: 'plain', tone: 'brand' })}
+    <div class="showcase__body">
+      ${pick('Hero', { variant: 'gradient', tone: 'brand' })}
+      <div class="showcase__row">
+        ${pick('Button', { variant: 'solid', tone: 'brand' })}
+        ${pick('Button', { variant: 'soft', tone: 'info' })}
+        ${pick('Button', { variant: 'outline', tone: 'neutral' })}
+        ${pick('Button', { variant: 'ghost', tone: 'danger' })}
+        ${pick('Badge', { variant: 'solid', tone: 'success' })}
+        ${pick('Badge', { variant: 'soft', tone: 'warning' })}
+        ${pick('AvatarGroup', { size: 'md' })}
+      </div>
+      <div class="showcase__grid">
+        ${pick('Stat', { trend: 'up', tone: 'brand', variant: 'plain' })}
+        ${pick('Stat', { trend: 'down', tone: 'accent', variant: 'accent' })}
+        ${pick('Stat', { trend: 'flat', tone: 'neutral', variant: 'plain' })}
+      </div>
+      <div class="showcase__grid">
+        ${pick('Card', { variant: 'elevated', tone: 'neutral' })}
+        ${pick('Card', { variant: 'soft', tone: 'brand' })}
+        ${pick('Card', { variant: 'interactive', tone: 'success' })}
+      </div>
+      <div class="showcase__grid">
+        ${pick('Field', { layout: 'stacked', state: 'error' })}
+        <div class="showcase__stack">
+          ${pick('Input', { size: 'md', tone: 'brand', state: 'default' })}
+          ${pick('Switch', { tone: 'success', size: 'md', state: 'on' })}
+          ${pick('Progress', { tone: 'brand', size: 'md', variant: 'striped' })}
+        </div>
+      </div>
+      ${pick('Table', { tone: 'neutral', variant: 'striped' })}
+    </div>
+  </div>
+</section>`;
 }
 
 function gallery(entries, groups) {
@@ -50,9 +96,15 @@ section h2 { font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase; 
 .cell .demo { display: grid; place-items: center; min-height: 72px; }
 .cell figcaption { font-size: 11px; font-family: var(--yui-font-mono); color: var(--yui-ink-subtle); }
 .cell figcaption span { color: var(--yui-ink-muted); }
+.showcase { margin-block-end: 56px; }
+.showcase__frame { border: 1px solid var(--yui-border); border-radius: 20px; overflow: hidden; box-shadow: var(--yui-shadow-lg); }
+.showcase__body { display: grid; gap: 24px; padding: 24px; }
+.showcase__row { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+.showcase__grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); align-items: start; }
+.showcase__stack { display: grid; gap: 16px; align-content: start; }
 </style></head>
 <body><header class="top"><h1>YUI \u00b7 ${entries.length} variants</h1><nav>${nav}</nav><button class="yui-button yui-button--soft yui-button--neutral yui-button--sm" id="theme" type="button">Dark</button></header>
-<main>${sections}</main>
+<main>${showcase(SPECS)}${sections}</main>
 <script>
 document.getElementById('theme').addEventListener('click', (e) => {
   const root = document.documentElement;
