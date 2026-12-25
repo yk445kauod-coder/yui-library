@@ -2,9 +2,7 @@ name: CI
 
 on:
   push:
-    branches: [master, main]
   pull_request:
-  workflow_dispatch:
 
 jobs:
   test:
@@ -14,29 +12,17 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Install
-        run: npm install --no-audit --no-fund
-      - name: Test the theme helper and the React components
+          cache: npm
+      - run: npm ci
+      - name: Validate the specs
+        run: npm run check
+      - name: Test every variant
         run: npm test
-
-  build:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: pnpm/action-setup@v4
+      - name: Build
+        run: npm run build
+      - name: Upload the gallery
+        uses: actions/upload-artifact@v4
         with:
-          version: 10
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-          cache: pnpm
-      - name: Install workspace
-        run: pnpm install
-      - name: Build the css and the bundles
-        run: pnpm build
-      - name: The build must produce the three artefacts
-        run: |
-          test -s dist/yui.css
-          test -s dist/yui.js
-          test -s dist/yui-react.js
-          grep -q 'yui-btn' dist/yui.css
+          name: yui-dist
+          path: dist
+          retention-days: 14

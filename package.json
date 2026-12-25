@@ -1,29 +1,35 @@
 {
   "name": "yui-library",
-  "version": "1.0.0",
-  "description": "A comprehensive UI library for React and Vanilla JS",
-  "main": "./packages/vanilla/yui.js",
-  "module": "./packages/vanilla/yui.js",
-  "types": "./packages/react/src/index.ts",
+  "version": "2.0.0",
+  "description": "Spec-driven UI library: 59 components and 1,872 verified variants, compiled to React, vanilla JS and CSS",
+  "type": "module",
+  "license": "MIT",
+  "exports": {
+    ".": "./dist/yui.js",
+    "./react": "./dist/yui-react.js",
+    "./css": "./dist/yui.css",
+    "./catalog": "./dist/catalog.json"
+  },
   "files": [
     "dist",
-    "packages"
+    "packages/compiler"
   ],
   "scripts": {
-    "build": "pnpm -r build && node scripts/assemble-dist.mjs",
-    "test": "node --test tests/*.test.js"
+    "build": "node packages/compiler/cli.mjs build",
+    "test": "node --test tests/*.test.js",
+    "check": "node packages/compiler/cli.mjs check",
+    "stats": "node packages/compiler/cli.mjs stats"
   },
   "keywords": [
     "ui",
+    "design-system",
     "components",
     "react",
     "vanilla",
     "css",
-    "framework"
+    "compiler"
   ],
   "author": "Yousef Khamis",
-  "license": "MIT",
-  "type": "module",
   "devDependencies": {
     "esbuild": "^0.25.0",
     "react": "^19.2.3",
